@@ -1,0 +1,140 @@
+:root {
+  --coilSize: 14px;
+  --fishScale: 3.2;
+  --delayCount: 40ms;
+  --scaleMe: 1;
+  --scaleFlip: 1;
+  --posFlip: 0;
+  --swimDuration: 20000ms;
+  --swimOffset: 0ms;
+  --depthBlur: 0px;
+  --depthOpacity: 1;
+}
+
+.fish {
+  position: absolute;
+  top: -15%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  opacity: var(--depthOpacity);
+  /* base 1.2px softness so coils always look diffused; depth blur adds on top */
+  filter:
+    blur(calc(1.2px + var(--depthBlur)))
+    drop-shadow(calc(var(--coilSize) * 3) calc(var(--coilSize) * 0.6) 10px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 0 18px rgba(255, 80, 60, 0.55))
+    drop-shadow(0 0 6px  rgba(255, 200, 180, 0.50));
+  transform: scale(var(--fishScale), calc(var(--fishScale) * 0.85));
+  transform-origin: center center;
+  transition: opacity 0.6s ease, filter 0.6s ease;
+}
+
+.fish .koiCoil {
+  position: absolute;
+  width: var(--coilSize);
+  height: var(--coilSize);
+  background-color: orangered;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  margin-left: calc(var(--coilSize) / -2);
+  margin-top: calc(var(--coilSize) / -2);
+  transform: scale(var(--scaleMe), var(--scaleMe));
+  filter: contrast(200%);
+  will-change: offset-distance, transform;
+  offset-path: path(
+    "M11.7692 229.5C14.552 200.052 7.51901 171.858 -42.8757 170.644C-105.869 169.128 -131.294 76.612 -101.695 51.5872C-72.0955 26.5625 -24.6607 -50.7867 70.5883 51.5872C165.837 153.961 27.7073 131.211 33.0199 183.157C38.3326 235.102 90.3211 195.669 139.274 223.727C188.226 251.785 207.959 299.56 139.274 316.243C70.5883 332.926 41.3685 398.9 81.9726 419.754C122.577 440.608 222 478.524 222 419.754C222 372.738 222 242.432 222 183.157C219.091 129.948 175.78 30.8091 25.8099 59.9288C-161.652 96.3284 -30.3529 119.837 25.8099 141.07C81.9726 162.303 171.529 204.769 126.751 260.506C81.9726 316.243 101.326 362.501 139.274 373.496C177.222 384.492 170.012 464.495 70.5883 462.979C-28.835 461.462 -42.8757 393.015 -42.8757 373.496C-42.8757 238.288 11.7692 293 11.7692 240.506C11.7692 208.05 11.7692 237.336 11.7692 229.5Z"
+  );
+  animation: fishAnim var(--swimDuration) linear var(--swimOffset) infinite;
+  box-shadow: calc(var(--coilSize) / -2) calc(var(--coilSize) / -10) 0 rgba(255, 220, 180, 0.7) inset;
+}
+
+/* Second fish — mirrored, slightly different tint */
+.fish:nth-of-type(2) {
+  transform-origin: center center;
+  transform: scale(calc(var(--fishScale) * -1), calc(var(--fishScale) * 0.85));
+  filter:
+    blur(calc(1.8px + var(--depthBlur)))
+    drop-shadow(calc(var(--coilSize) * -3) calc(var(--coilSize) * 0.6) 10px rgba(0, 0, 0, 0.4))
+    drop-shadow(0 0 18px rgba(255, 80, 60, 0.45))
+    drop-shadow(0 0 6px  rgba(255, 200, 180, 0.40));
+}
+
+.fish:nth-of-type(2) .koiCoil {
+  background-color: orangered;
+  box-shadow: calc(var(--coilSize) / -2) calc(var(--coilSize) / -10) 0 rgba(255, 220, 180, 0.7) inset;
+}
+
+.fish .koiCoil:nth-of-type(15),
+.fish .koiCoil:nth-of-type(14),
+.fish:nth-of-type(2) .koiCoil:nth-of-type(15),
+.fish:nth-of-type(2) .koiCoil:nth-of-type(14) {
+  background-color: orangered;
+}
+
+/* Back tail fin */
+.fish .koiCoil:nth-of-type(1)::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 50%;
+  top: 25%;
+  left: -100%;
+  border-radius: var(--coilSize);
+  background-color: rgba(255, 120, 80, 0.85);
+  transform-origin: center right;
+  animation: backFlip 200ms ease-in-out alternate infinite;
+}
+
+/* Segment size cascade — belly to tail */
+.fish .koiCoil:nth-of-type(14) { --scaleMe: 1.2;  animation-delay: calc(var(--delayCount) * 1  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(13) { --scaleMe: 1.35; animation-delay: calc(var(--delayCount) * 2  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(12) { --scaleMe: 1.55; animation-delay: calc(var(--delayCount) * 3  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(11) { --scaleMe: 1.75; animation-delay: calc(var(--delayCount) * 4  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(10) { --scaleMe: 1.9;  animation-delay: calc(var(--delayCount) * 5  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(9)  { --scaleMe: 2;    animation-delay: calc(var(--delayCount) * 6  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(8)  { --scaleMe: 2;    animation-delay: calc(var(--delayCount) * 7  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(7)  { --scaleMe: 2;    animation-delay: calc(var(--delayCount) * 8  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(6)  { --scaleMe: 1.9;  animation-delay: calc(var(--delayCount) * 9  + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(5)  { --scaleMe: 1.75; animation-delay: calc(var(--delayCount) * 10 + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(4)  { --scaleMe: 1.55; animation-delay: calc(var(--delayCount) * 11 + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(3)  { --scaleMe: 1.35; animation-delay: calc(var(--delayCount) * 12 + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(2)  { --scaleMe: 1.2;  animation-delay: calc(var(--delayCount) * 13 + var(--swimOffset)); }
+.fish .koiCoil:nth-of-type(1)  {                   animation-delay: calc(var(--delayCount) * 14 + var(--swimOffset)); }
+
+/* Side fins */
+.fish .koiCoil:nth-of-type(12)::before,
+.fish .koiCoil:nth-of-type(12)::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 20%;
+  top: -10%;
+  left: -100%;
+  border-radius: var(--coilSize);
+  background-color: rgba(255, 120, 80, 0.75);
+  transform-origin: center right;
+  animation: sideFlip 500ms ease-in-out alternate infinite;
+}
+
+.fish .koiCoil:nth-of-type(12)::after {
+  --scaleFlip: -1;
+  --posFlip: calc(var(--coilSize) * -1);
+}
+
+@keyframes fishAnim {
+  0%   { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+@keyframes backFlip {
+  0%   { transform: rotate(45deg); }
+  100% { transform: rotate(-45deg); }
+}
+
+@keyframes sideFlip {
+  0%   { transform: scale(1, var(--scaleFlip)) translateY(var(--posFlip)) rotate(80deg); }
+  100% { transform: scale(1, var(--scaleFlip)) translateY(var(--posFlip)) rotate(20deg); }
+}
